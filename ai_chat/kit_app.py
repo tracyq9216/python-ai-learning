@@ -22,6 +22,7 @@ Match the age:
 - 8-10: up to 16 lines.
 Start with a short title in both languages.
 Write each line in English, then the same line in Chinese (simplified) right below it.
+For songs, the English lines rhyme, and the Chinese lines rhyme too on their own: keep the meaning close, not word-for-word.
 Leave a blank line between every line.
 Use simple, positive, everyday words. Nothing scary or sad."""
 

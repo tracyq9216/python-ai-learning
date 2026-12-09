@@ -21,7 +21,7 @@ try:
     cards=json.loads(response.output_text)
     
 except json.decoder.JSONDecodeError:
-    print(f"AI这次没按格式交作业，请再试一次")
+    print("AI这次没按格式交作业，请再试一次")
 
 else:
     for card in cards:
