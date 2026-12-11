@@ -9,6 +9,28 @@ def get_text(stream):
         if event.type == "response.output_text.delta":
             yield event.delta
 
+def cards_to_html(cards,topic):
+    style="""<style>
+body {font-family:sans-serif;}
+.grid {display:grid; grid-template-columns: 1fr 1fr; gap: 15px;}
+.card {border: 3px solid #333; border-radius: 16px;
+padding: 24px; text-align: center; break-inside: avoid;}
+.word { font-size: 40px; font-weight: bold; }
+.pinyin {font-size:22px;color:#666;}
+.sentence {font-size:20px;margin-top:12px;}
+</style>"""
+    parts=[]
+    for card in cards:
+        parts.append(f"""<div class="card">
+<div class="word">{card['english']}<br>{card['chinese']}
+</div>
+<div class="pinyin">{card['pinyin']}</div>
+<div class="sentence">{card['sentence_en']}<br>
+{card['sentence_zh']}</div>
+</div>""")
+    head="<html><head><meta charset='utf-8'>"+style+"</head><body>"
+    return head + "<h1>" + topic +"</h1><div class='grid'>"+"".join(parts)+"</div></body></html>"
+
 st.title("Bilingual Kit for Little Learners")
 
 rules = """You make bilingual word cards (English and Chinese) for young children.
@@ -34,7 +56,8 @@ Start with a short title in both languages.
 Write each line in English, then a Chinese (simplified) line right below it.
 For songs, the English lines rhyme, and the Chinese lines rhyme too on their own: keep the meaning close, not word-for-word.
 Leave a blank line between every line.
-Use simple, positive, everyday words. Nothing scary or sad."""
+Use simple, positive, everyday words. Nothing scary or sad.
+Plain text only: no Markdown symbols like ** or #."""
 
 topic=st.text_input("Topic (English or Chinese)")
 age=st.selectbox("Child's age",["2-3","4-5","6-7","8-10"])
@@ -71,6 +94,7 @@ if st.button("Make it"):
                     lines.append(card["sentence_zh"])
                     lines.append("")
                 st.session_state["result"]="\n".join(lines)
+                st.session_state["html"]=cards_to_html(data["cards"],topic)
 
         else:
             stream = client.responses.create(
@@ -81,11 +105,23 @@ if st.button("Make it"):
             )
             answer=st.write_stream(get_text(stream))
             st.session_state["result"]=answer
+            st.session_state["html"]=""
+if "html" not in st.session_state:
+    st.session_state["html"]=""
 
 if st.session_state["result"]!="":
     st.download_button(
         "Download(.txt)",
         st.session_state["result"],
-        file_name="kit.txt",
+        file_name=f"{topic}_{kind}.txt",
+        on_click="ignore",
+    )
+
+if st.session_state["html"]!="":
+    st.download_button(
+        "Download printable cards (.html)",
+        st.session_state["html"],
+        file_name=f"{topic}_cards.html",
+        mime="text/html",
         on_click="ignore",
     )
