@@ -33,6 +33,14 @@ padding: 24px; text-align: center; break-inside: avoid;}
 
 st.title("Bilingual Kit for Little Learners")
 
+client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
+password = st.text_input("Enter password", type="password")
+if password != st.secrets["APP_PASSWORD"]:
+    st.info("Enter the correct password to use this app")
+    st.stop()
+
+st.caption("Made by AI. Please check the content before using it with children.")
+
 rules = """You make bilingual word cards (English and Chinese) for young children.
 The user gives a topic and the child's age. Match the age:
 - 2-3: 4 very simple words, sentence of 2-4 words.
