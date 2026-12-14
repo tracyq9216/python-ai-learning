@@ -1,6 +1,7 @@
 import json
 import streamlit as st
 from openai import OpenAI
+import streamlit.components.v1 as components
 
 client=OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 
@@ -11,7 +12,7 @@ def get_text(stream):
 
 def cards_to_html(cards,topic):
     style="""<style>
-body {font-family:sans-serif;}
+body {font-family:sans-serif; background:white; color:black; padding:16px;}
 .grid {display:grid; grid-template-columns: 1fr 1fr; gap: 15px;}
 .card {border: 3px solid #333; border-radius: 16px;
 padding: 24px; text-align: center; break-inside: avoid;}
@@ -30,6 +31,19 @@ padding: 24px; text-align: center; break-inside: avoid;}
 </div>""")
     head="<html><head><meta charset='utf-8'>"+style+"</head><body>"
     return head + "<h1>" + topic +"</h1><div class='grid'>"+"".join(parts)+"</div></body></html>"
+
+def story_to_html(text, topic, kind):
+    style="""<style>
+body{font-family:sans-serif; background:white; color:black; padding:24px;}
+h1{font-size:32px;}
+p{font-size:22px; line-height:1.5; margin:4px 0;}
+</style>"""
+    parts=[]
+    for line in text.split("\n"):
+        if line.strip() != "":
+            parts.append(f"<p>{line}</p>")
+    head = "<html><head><meta charset='utf-8'>" + style + "</head><body>"
+    return head + "<h1>" + topic + " - " + kind + "</h1>" + "".join(parts) + "</body></html>"
 
 st.title("Bilingual Kit for Little Learners")
 
@@ -113,7 +127,7 @@ if st.button("Make it"):
             )
             answer=st.write_stream(get_text(stream))
             st.session_state["result"]=answer
-            st.session_state["html"]=""
+            st.session_state["html"] = story_to_html(answer, topic, kind) 
 if "html" not in st.session_state:
     st.session_state["html"]=""
 
@@ -126,10 +140,12 @@ if st.session_state["result"]!="":
     )
 
 if st.session_state["html"]!="":
+    with st.expander("Print preview"):
+        components.html(st.session_state["html"],height=800,scrolling=True)
     st.download_button(
-        "Download printable cards (.html)",
+        "Download printable (.html)",
         st.session_state["html"],
-        file_name=f"{topic}_cards.html",
+        file_name=f"{topic}_{kind}.html",
         mime="text/html",
         on_click="ignore",
     )
