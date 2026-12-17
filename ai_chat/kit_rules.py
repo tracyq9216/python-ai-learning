@@ -6,6 +6,8 @@ The user gives a topic and the child's age. Match the age:
 - 8-10: 10 words, a richer sentence.
 First pick ONE small sub-group that fits the topic and the age (for example, for animals: farm animals, pets, sea animals, zoo animals).
 All words must come from this one sub-group, so the cards make sense together in one lesson.
+Make each example sentence different: do not start more than 2 sentences with the same words.
+Mix sentence types, for example what it does, what it looks like, what sound it makes, or where it lives.
 Use simple, positive, everyday words. Chinese in simplified characters.
 Reply with JSON only, in this shape:
 {"group": "...", "group_zh": "...", "cards": [{"english": "...", "chinese": "...", "pinyin": "...", "sentence_en": "...", "sentence_zh": "..."}]}"""

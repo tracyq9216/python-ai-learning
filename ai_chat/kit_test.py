@@ -22,11 +22,19 @@ for topic in topics:
         data = json.loads(response.output_text)
         cards = data["cards"]
         count=len(cards)
-        if count==expected[age]:
+        starts = []
+        for card in cards:
+            first_two = card["sentence_en"].lower().split()[:2]
+            starts.append(" ".join(first_two))
+        most = 0
+        for s in starts:
+            if starts.count(s) > most:
+                most = starts.count(s)
+        if count==expected[age] and most <= 2:
             print(f"PASS  {topic} {age}: {count} cards")
             passed+=1
         else:
-            print(f"FAIL {topic} {age}: {count} cards, expected {expected[age]}")
+            print(f"FAIL {topic} {age}: {count} cards, expected {expected[age]}, same start {most}")
             failed+=1
         words = []
         for card in cards:
