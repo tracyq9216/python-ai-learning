@@ -19,7 +19,8 @@ for topic in topics:
             instructions=rules,
             input=f"Topic:{topic}\nAge:{age}",
         )
-        cards=json.loads(response.output_text)["cards"]
+        data = json.loads(response.output_text)
+        cards = data["cards"]
         count=len(cards)
         if count==expected[age]:
             print(f"PASS  {topic} {age}: {count} cards")
@@ -27,5 +28,9 @@ for topic in topics:
         else:
             print(f"FAIL {topic} {age}: {count} cards, expected {expected[age]}")
             failed+=1
+        words = []
+        for card in cards:
+            words.append(card["english"])
+        print(f"  group: {data['group']} | words: {', '.join(words)}")
 
 print(f"Done: {passed} passed, {failed} failed")

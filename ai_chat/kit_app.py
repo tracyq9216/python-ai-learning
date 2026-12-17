@@ -79,6 +79,7 @@ if st.button("Make it"):
             except json.JSONDecodeError:
                 st.error("The AI reply was not valid JSON. Please try again.")
             else:
+                st.subheader(f"{data['group']} / {data['group_zh']}")
                 lines=[]
                 for card in data["cards"]:
                     with st.container(border=True):
@@ -91,7 +92,8 @@ if st.button("Make it"):
                     lines.append(card["sentence_zh"])
                     lines.append("")
                 st.session_state["result"]="\n".join(lines)
-                st.session_state["html"]=cards_to_html(data["cards"],topic)
+                st.session_state["html"]=cards_to_html(data["cards"], f"{data['group']} / {data['group_zh']}")
+
 
         else:
             stream = client.responses.create(

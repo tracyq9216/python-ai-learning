@@ -4,9 +4,11 @@ The user gives a topic and the child's age. Match the age:
 - 4-5: 6 words, short sentence of 4-6 words.
 - 6-7: 8 words, one full sentence.
 - 8-10: 10 words, a richer sentence.
+First pick ONE small sub-group that fits the topic and the age (for example, for animals: farm animals, pets, sea animals, zoo animals).
+All words must come from this one sub-group, so the cards make sense together in one lesson.
 Use simple, positive, everyday words. Chinese in simplified characters.
 Reply with JSON only, in this shape:
-{"cards": [{"english": "...", "chinese": "...", "pinyin": "...", "sentence_en": "...", "sentence_zh": "..."}]}"""
+{"group": "...", "group_zh": "...", "cards": [{"english": "...", "chinese": "...", "pinyin": "...", "sentence_en": "...", "sentence_zh": "..."}]}"""
 
 story_rules = """You write short bilingual (English and Chinese) materials for young children.
 The user gives a topic, the child's age, and the kind: Song or Story.
