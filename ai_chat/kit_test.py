@@ -30,7 +30,7 @@ for topic in topics:
         for s in starts:
             if starts.count(s) > most:
                 most = starts.count(s)
-        if count==expected[age] and most <= 2:
+        if count == expected[age] and (age == "2-3" or most <= 2):
             print(f"PASS  {topic} {age}: {count} cards")
             passed+=1
         else:
