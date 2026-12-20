@@ -65,7 +65,7 @@ def save_learned(learned):
         json.dump(learned,f,ensure_ascii=False)
 
 st.caption("Made by AI. Please check the content before using it with children.")
-
+st.link_button("Give feedback", "https://forms.gle/s3CMzpRMoxa762VE8")
 topic=st.text_input("Topic (English or Chinese)")
 age=st.selectbox("Child's age",["2-3","4-5","6-7","8-10"])
 kind=st.radio("What to make",["Word cards","Song","Story"],horizontal=True)
