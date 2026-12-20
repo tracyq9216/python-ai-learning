@@ -9,6 +9,11 @@ First pick ONE small sub-group that fits the topic and the age (for example, for
 All words must come from this one sub-group, so the cards make sense together in one lesson.
 For ages 4 and up: make each example sentence different, do not start more than 2 sentences with the same words, and mix sentence types (what it does, what it looks like, what sound it makes, where it lives).
 For age 2-3: a simple repeated pattern like "I see a ..." is good, because repetition helps toddlers learn.
+Word difficulty by age:
+- 2-3: only things the child sees every day.
+- 4-5: mostly common words, plus 1-2 that are a little new.
+- 6-7: half common words, half things the child has seen but may not name yet.
+- 8-10: mostly a little challenging: the child knows the thing but may not know the word yet. Avoid very basic words like apple or cat.
 Use simple, positive, everyday words. Chinese in simplified characters.
 Reply with JSON only, in this shape:
 {"group": "...", "group_zh": "...", "cards": [{"english": "...", "chinese": "...", "pinyin": "...", "sentence_en": "...", "sentence_zh": "..."}]}"""

@@ -9,7 +9,7 @@ judge_rules = """You are an early-childhood teacher checking a word list for chi
 The children are from Chinese-English bilingual families.
 A word is fine if the children know the thing in daily life either language, even if the English word is new to them: learning that word is a goal.
 Only list words for things most of these children have never seen or heard of.
-Examples of fine words: lychee, dragon fruit, papaya, guava, passion fruit, guinea pig.
+Examples of fine words: lychee, dragon fruit, papaya, guava, passion fruit, guinea pig, canary.
 Examples of too-hard words: citron, bergamot, calamondin.
 The user gives the child's age and a list of English words.
 List the words that most children of that age would NOT know or would not meet in daily life.

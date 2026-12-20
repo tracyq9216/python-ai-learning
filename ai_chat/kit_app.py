@@ -48,11 +48,21 @@ p{font-size:22px; line-height:1.5; margin:4px 0;}
 
 st.title("Bilingual Kit for Little Learners")
 
-client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 password = st.text_input("Enter password", type="password")
 if password != st.secrets["APP_PASSWORD"]:
     st.info("Enter the correct password to use this app")
     st.stop()
+
+def load_learned():
+    try:
+        with open("learned_words.json")as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+def save_learned(learned):
+    with open("learned_words.json","w")as f:
+        json.dump(learned,f,ensure_ascii=False)
 
 st.caption("Made by AI. Please check the content before using it with children.")
 
@@ -68,11 +78,13 @@ if st.button("Make it"):
         st.warning("Please type a topic.")
     else:
         if kind == "Word cards":
+            learned=load_learned()
+            old_words=learned.get(age,[])
             with st.spinner("Making cards..."):
                 response=client.responses.create(
                     model="gpt-6-luna",
                     instructions=rules,
-                    input=f"Topic:{topic}\nAge:{age}",
+                    input=f"Topic:{topic}\nAge:{age}\nAvoid these words:{', '.join(old_words)}",
                 )
             try:
                 data=json.loads(response.output_text)
@@ -93,6 +105,11 @@ if st.button("Make it"):
                     lines.append("")
                 st.session_state["result"]="\n".join(lines)
                 st.session_state["html"]=cards_to_html(data["cards"], f"{data['group']} / {data['group_zh']}")
+                for card in data["cards"]:
+                    old_words.append(card["english"])
+                learned[age]=old_words
+                save_learned(learned)
+                st.caption(f"Words learned so far for age {age}: {len(old_words)}")
 
 
         else:
