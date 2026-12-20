@@ -3,20 +3,23 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from kit_rules import rules
 from kit_judge import find_hard_words
+import time
 
 load_dotenv(override=True)
 client=OpenAI()
 
 expected={"2-3":4,"4-5":6,"6-7":8,"8-10":10}
 topics=["animals","fruit"]
+MODEL="gpt-6-luna"
 
+start=time.time()
 passed=0
 failed=0
 
 for topic in topics:
     for age in expected:
         response=client.responses.create(
-            model="gpt-6-luna",
+            model=MODEL,
             instructions=rules,
             input=f"Topic:{topic}\nAge:{age}",
         )
@@ -44,4 +47,4 @@ for topic in topics:
         
         print(f"  group: {data['group']} | words: {', '.join(words)}")
 
-print(f"Done: {passed} passed, {failed} failed")
+print(f"{MODEL}:{passed} passed, {failed} failed, {time.time()-start:.0f} seconds")

@@ -15,6 +15,9 @@ Word difficulty by age:
 - 6-7: half common words, half things the child has seen but may not name yet.
 - 8-10: mostly a little challenging: the child knows the thing but may not know the word yet. Avoid very basic words like apple or cat.
 Use simple, positive, everyday words. Chinese in simplified characters.
+Examples of fine words: lychee, dragon fruit, papaya, guava, passion fruit, guinea pig, canary.
+Examples of too-hard words: citron, bergamot, calamondin.
+english in lowercase.
 Reply with JSON only, in this shape:
 {"group": "...", "group_zh": "...", "cards": [{"english": "...", "chinese": "...", "pinyin": "...", "sentence_en": "...", "sentence_zh": "..."}]}"""
 
