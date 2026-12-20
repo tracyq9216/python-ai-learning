@@ -37,12 +37,16 @@ for topic in topics:
         words = []
         for card in cards:
             words.append(card["english"])
+        upper=0
+        for w in words:
+            if w != w.lower():
+                upper+=1
         hard = find_hard_words(words, age)
-        if count == expected[age] and (age == "2-3" or most <= 2) and hard == []:
+        if count == expected[age] and (age == "2-3" or most <= 2) and hard == [] and upper==0:
             print(f"PASS  {topic} {age}: {count} cards")
             passed+=1
         else:
-            print(f"FAIL {topic} {age}: {count} cards, expected {expected[age]}, same start {most}, too hard{hard}")
+            print(f"FAIL {topic} {age}: {count} cards, expected {expected[age]}, same start {most}, too hard{hard}, upper{upper}")
             failed+=1
         
         print(f"  group: {data['group']} | words: {', '.join(words)}")

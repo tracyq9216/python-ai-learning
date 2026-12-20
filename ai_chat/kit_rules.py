@@ -14,10 +14,11 @@ Word difficulty by age:
 - 4-5: mostly common words, plus 1-2 that are a little new.
 - 6-7: half common words, half things the child has seen but may not name yet.
 - 8-10: mostly a little challenging: the child knows the thing but may not know the word yet. Avoid very basic words like apple or cat.
+Write each english word in lowercase.
+Avoid rare words that most of these children have never seen, such as citron, bergamot, calamondin.
 Use simple, positive, everyday words. Chinese in simplified characters.
 Examples of fine words: lychee, dragon fruit, papaya, guava, passion fruit, guinea pig, canary.
 Examples of too-hard words: citron, bergamot, calamondin.
-english in lowercase.
 Reply with JSON only, in this shape:
 {"group": "...", "group_zh": "...", "cards": [{"english": "...", "chinese": "...", "pinyin": "...", "sentence_en": "...", "sentence_zh": "..."}]}"""
 
