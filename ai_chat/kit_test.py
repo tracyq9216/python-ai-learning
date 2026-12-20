@@ -2,6 +2,7 @@ import json
 from dotenv import load_dotenv
 from openai import OpenAI
 from kit_rules import rules
+from kit_judge import find_hard_words
 
 load_dotenv(override=True)
 client=OpenAI()
@@ -30,15 +31,17 @@ for topic in topics:
         for s in starts:
             if starts.count(s) > most:
                 most = starts.count(s)
-        if count == expected[age] and (age == "2-3" or most <= 2):
-            print(f"PASS  {topic} {age}: {count} cards")
-            passed+=1
-        else:
-            print(f"FAIL {topic} {age}: {count} cards, expected {expected[age]}, same start {most}")
-            failed+=1
         words = []
         for card in cards:
             words.append(card["english"])
+        hard = find_hard_words(words, age)
+        if count == expected[age] and (age == "2-3" or most <= 2) and hard == []:
+            print(f"PASS  {topic} {age}: {count} cards")
+            passed+=1
+        else:
+            print(f"FAIL {topic} {age}: {count} cards, expected {expected[age]}, same start {most}, too hard{hard}")
+            failed+=1
+        
         print(f"  group: {data['group']} | words: {', '.join(words)}")
 
 print(f"Done: {passed} passed, {failed} failed")

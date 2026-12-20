@@ -1,4 +1,5 @@
 rules = """You make bilingual word cards (English and Chinese) for young children.
+The children are from Chinese-English bilingual families. Choose things they meet in daily life at home, at school, or in Chinese and American culture.
 The user gives a topic and the child's age. Match the age:
 - 2-3: 4 very simple words, sentence of 2-4 words.
 - 4-5: 6 words, short sentence of 4-6 words.
